@@ -33,12 +33,12 @@ module.exports = {
       time: true,
       env: {
         NODE_ENV: 'development',
-        FRONTEND_PORT: 3000,
+        FRONTEND_PORT: 3187,
         BACKEND_URL: 'http://127.0.0.1:3001',
       },
       env_production: {
         NODE_ENV: 'production',
-        FRONTEND_PORT: 3000,
+        FRONTEND_PORT: 3187,
         BACKEND_URL: 'http://127.0.0.1:3001',
       },
     },

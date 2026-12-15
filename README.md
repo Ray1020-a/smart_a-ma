@@ -17,7 +17,7 @@
 ## 架構
 
 ```
-瀏覽器 ──▶ ama-frontend (Express, :3000) ──/api 轉送──▶ ama-backend (Express, :3001) ──▶ Gemini API
+瀏覽器 ──▶ ama-frontend (Express, :3187) ──/api 轉送──▶ ama-backend (Express, :3001) ──▶ Gemini API
             提供網頁 public/                                 組提示詞、串流回答
 ```
 
@@ -46,7 +46,7 @@ npm install -g pm2        # 若尚未安裝
 pm2 start ecosystem.config.cjs
 ```
 
-打開 http://localhost:3000
+打開 http://localhost:3187
 
 ### 常用 pm2 指令
 ```bash
