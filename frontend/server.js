@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 
 const PORT = Number(process.env.FRONTEND_PORT) || 3187;
-const BACKEND_URL = process.env.BACKEND_URL || `http://127.0.0.1:${process.env.BACKEND_PORT || 3001}`;
+const BACKEND_URL = process.env.BACKEND_URL || `http://127.0.0.1:${process.env.BACKEND_PORT || 3188}`;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();

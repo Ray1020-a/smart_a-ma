@@ -15,11 +15,11 @@ module.exports = {
       time: true, // log 加上時間
       env: {
         NODE_ENV: 'development',
-        BACKEND_PORT: 3001,
+        BACKEND_PORT: 3188,
       },
       env_production: {
         NODE_ENV: 'production',
-        BACKEND_PORT: 3001,
+        BACKEND_PORT: 3188,
       },
     },
     {
@@ -34,12 +34,12 @@ module.exports = {
       env: {
         NODE_ENV: 'development',
         FRONTEND_PORT: 3187,
-        BACKEND_URL: 'http://127.0.0.1:3001',
+        BACKEND_URL: 'http://127.0.0.1:3188',
       },
       env_production: {
         NODE_ENV: 'production',
         FRONTEND_PORT: 3187,
-        BACKEND_URL: 'http://127.0.0.1:3001',
+        BACKEND_URL: 'http://127.0.0.1:3188',
       },
     },
   ],

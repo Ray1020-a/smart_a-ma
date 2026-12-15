@@ -17,7 +17,7 @@
 ## 架構
 
 ```
-瀏覽器 ──▶ ama-frontend (Express, :3187) ──/api 轉送──▶ ama-backend (Express, :3001) ──▶ Gemini API
+瀏覽器 ──▶ ama-frontend (Express, :3187) ──/api 轉送──▶ ama-backend (Express, :3188) ──▶ Gemini API
             提供網頁 public/                                 組提示詞、串流回答
 ```
 

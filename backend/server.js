@@ -7,7 +7,7 @@ import express from 'express';
 import { GoogleGenAI } from '@google/genai';
 import { buildSystemPrompt, FACE_TAGS } from './prompt.js';
 
-const PORT = Number(process.env.BACKEND_PORT) || 3001;
+const PORT = Number(process.env.BACKEND_PORT) || 3188;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3-flash-preview';
 const API_KEY = process.env.GEMINI_API_KEY;
 
