@@ -1,0 +1,19 @@
+# 依賴套件
+node_modules/
+
+# 環境變數（API key 毋通上傳！）
+.env
+.env.*
+!.env.example
+
+# log
+logs/
+*.log
+npm-debug.log*
+.pm2/
+
+# 系統 / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

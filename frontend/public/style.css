@@ -1,0 +1,596 @@
+/* 智慧阿罵 — 台灣阿媽厝風格 */
+:root {
+  --red: #c62f3a;
+  --red-dark: #8f1f2a;
+  --gold: #f2c14e;
+  --navy: #24539a;
+  --cream: #fbf4e2;
+  --paper: #fffaf0;
+  --ink: #3b2a20;
+  --teal: #2f7f73;
+  --wood: #7a4a2a;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: var(--kai);
+  color: var(--ink);
+  background: url("tile.svg") repeat, #f3e8cf;
+  background-size: 96px 96px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- 老招牌 ---------- */
+.sign {
+  text-align: center;
+  padding: 18px 12px 8px;
+}
+.sign-board {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--red);
+  border: 4px solid var(--gold);
+  outline: 4px solid var(--red-dark);
+  border-radius: 6px;
+  padding: 6px 28px;
+  box-shadow: 0 6px 0 var(--red-dark), 0 10px 24px rgba(0,0,0,.25);
+}
+.sign h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(32px, 6vw, 52px);
+  letter-spacing: .25em;
+  margin-right: -.25em;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--red-dark), 0 0 12px rgba(242,193,78,.6);
+}
+.sign-dot { color: var(--gold); font-size: 18px; }
+.sign { display: flex; flex-direction: column; align-items: center; }
+.sign-sub {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 3px 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ---------- 版面 ---------- */
+.layout {
+  flex: 1;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 12px 16px 8px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  min-height: 0;
+}
+
+/* ---------- 阿媽的客廳 ---------- */
+.parlor {
+  position: relative;
+  background:
+    repeating-linear-gradient(90deg, #f6ecd2 0 40px, #f1e4c4 40px 80px); /* 壁紙 */
+  border: 10px solid var(--wood);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 3px #a06a3e, 0 8px 20px rgba(0,0,0,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px 10px 16px;
+  min-height: 460px;
+}
+
+/* 撕日曆 */
+.calendar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 92px;
+  background: #fff;
+  border: 2px solid #c9bfa8;
+  box-shadow: 2px 3px 0 #d8cdb3, 4px 6px 0 #e6dcc4;
+  text-align: center;
+  font-family: var(--serif);
+  transform: rotate(-3deg);
+}
+.calendar::before { /* 釘仔 */
+  content: "";
+  position: absolute;
+  top: -7px; left: 50%;
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #8a8a8a;
+  box-shadow: inset -2px -2px 0 #5c5c5c;
+}
+.cal-top {
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 0 3px;
+}
+.cal-day {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-top: 2px;
+}
+.calendar.holiday .cal-day { color: var(--red); }
+.cal-week { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.cal-yiji {
+  font-family: var(--kai);
+  font-size: 12px;
+  border-top: 1px dashed #d6ccb6;
+  padding: 2px 4px;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.cal-yiji .yi, .cal-yiji .ji {
+  color: #fff;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+.yi { background: var(--teal); }
+.ji { background: var(--ink); }
+
+.ama-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ama-figure {
+  width: 100%;
+  max-width: 270px;
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,.08));
+}
+
+/* ---------- 阿媽的表情 ----------
+   body[data-face] 控制臉：normal 普通 / happy 歡喜 / worried 操煩 /
+   angry 受氣 / surprised 著驚 / loving 疼惜 / thinking 咧想
+   body[data-mood="talking"] 時喙會開合 */
+
+.brow, .eyes-open, .cheeks, .fx {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+/* 眨目 */
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.1); }
+}
+
+.eyes-happy { display: none; }
+body[data-face="happy"] .eyes-open,
+body[data-face="loving"] .eyes-open { display: none; }
+body[data-face="happy"] .eyes-happy,
+body[data-face="loving"] .eyes-happy { display: inline; }
+
+body[data-face="surprised"] .eyes-open { transform: scale(1.45); }
+body[data-face="thinking"]  .eyes-open { transform: translate(3px, -3px); }
+body[data-face="angry"]     .eyes-open { transform: scaleY(.85); }
+
+/* 目眉 */
+body[data-face="happy"]     .brow   { transform: translateY(-3px); }
+body[data-face="loving"]    .brow   { transform: translateY(-2px); }
+body[data-face="worried"]   .brow-l { transform: rotate(-14deg) translateY(-1px); }
+body[data-face="worried"]   .brow-r { transform: rotate(14deg) translateY(-1px); }
+body[data-face="angry"]     .brow   { stroke: #4e4558; stroke-width: 4.5; }
+body[data-face="angry"]     .brow-l { transform: rotate(24deg) translateY(4px); }
+body[data-face="angry"]     .brow-r { transform: rotate(-24deg) translateY(4px); }
+body[data-face="surprised"] .brow   { transform: translateY(-8px); }
+body[data-face="thinking"]  .brow-l { transform: translateY(-2px); }
+body[data-face="thinking"]  .brow-r { transform: translateY(-6px) rotate(6deg); }
+
+/* 喙顊 */
+.cheeks { opacity: .5; }
+body[data-face="happy"]  .cheeks,
+body[data-face="loving"] .cheeks { opacity: .85; transform: scale(1.15); }
+body[data-face="angry"]  .cheeks { opacity: .8; }
+
+/* 喙 */
+.m { display: none; }
+body[data-face="normal"]    .m-normal,
+body[data-face="loving"]    .m-normal,
+body[data-face="happy"]     .m-happy,
+body[data-face="worried"]   .m-worried,
+body[data-face="angry"]     .m-angry,
+body[data-face="surprised"] .m-surprised,
+body[data-face="thinking"]  .m-thinking { display: inline; }
+
+.mouth-open { display: none; }
+body[data-mood="talking"] .mouths { display: none; }
+body[data-mood="talking"] .mouth-open {
+  display: inline;
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: talk .22s infinite alternate;
+}
+@keyframes talk {
+  from { transform: scaleY(.35); }
+  to   { transform: scaleY(1); }
+}
+
+/* 特效 */
+.fx { opacity: 0; transform: scale(.4); }
+body[data-face="worried"]   .fx-sweat     { opacity: 1; transform: none; animation: sweat 1.6s ease-in infinite; }
+body[data-face="angry"]     .fx-angry     { opacity: 1; transform: none; animation: throb .5s ease-in-out infinite alternate; }
+body[data-face="surprised"] .fx-surprised { opacity: 1; transform: none; }
+body[data-face="loving"]    .fx-loving    { opacity: 1; transform: none; }
+body[data-face="happy"]     .fx-happy     { opacity: 1; transform: none; animation: twinkle 1s ease-in-out infinite alternate; }
+
+body[data-face="loving"] .heart { animation: float 2s ease-in-out infinite; }
+.heart.h2 { animation-delay: .5s !important; }
+.heart.h3 { animation-delay: 1s !important; }
+
+@keyframes sweat   { 0% { transform: translateY(-3px); } 100% { transform: translateY(6px); } }
+@keyframes throb   { from { transform: scale(.85); } to { transform: scale(1.15); } }
+@keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
+@keyframes float   { 0%, 100% { translate: 0 0; opacity: 1; } 50% { translate: 0 -8px; opacity: .6; } }
+
+/* 全身動作 */
+.ama-figure { cursor: pointer; transform-origin: 50% 100%; }
+body[data-face="happy"]     .ama-figure { animation: hop .5s ease-out 2; }
+body[data-face="surprised"] .ama-figure { animation: jump .35s ease-out 1; }
+body[data-face="angry"]     .ama-figure { animation: shake .12s linear 5; }
+body[data-face="worried"]   .ama-figure { animation: sway 2.4s ease-in-out infinite; }
+@keyframes hop   { 0%, 100% { transform: none; } 40% { transform: translateY(-8px); } }
+@keyframes jump  { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(1.03); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes sway  { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+
+/* 葵扇 */
+.fan-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fan 2.4s ease-in-out infinite;
+}
+@keyframes fan {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+body[data-mood="thinking"] .fan-swing { animation-duration: .9s; }
+body[data-face="angry"] .fan-swing { animation-duration: .35s; }
+
+/* 想代誌的氣泡 */
+.thinking-bubble {
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 5px;
+  opacity: 0;
+  transform: scale(.6);
+  transition: .2s;
+}
+.thinking-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px; left: 14px;
+  width: 10px; height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+.thinking-bubble span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: dot 1s infinite;
+}
+.thinking-bubble span:nth-child(2) { animation-delay: .15s; }
+.thinking-bubble span:nth-child(3) { animation-delay: .3s; }
+body[data-mood="thinking"] .thinking-bubble { opacity: 1; transform: scale(1); }
+
+@keyframes dot {
+  0%, 100% { transform: translateY(0); opacity: .4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+.ama-status {
+  margin-top: -4px;
+  background: var(--wood);
+  color: #fdf1d6;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #4e2e18;
+  font-size: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 開講區 ---------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  min-height: 460px;
+  max-height: calc(100vh - 190px);
+}
+
+/* 茄芷袋紅白藍 */
+.stripe {
+  height: 18px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(90deg,
+    var(--red) 0 22px, #fff 22px 30px, var(--navy) 30px 52px, #fff 52px 60px);
+  border-bottom: 3px solid var(--ink);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-image: linear-gradient(transparent 31px, rgba(47,127,115,.12) 32px); /* 作業簿線 */
+  background-size: 100% 32px;
+}
+
+.msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 88%;
+  animation: pop .25s ease-out;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+/* 印仔頭像 */
+.avatar {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 20px;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+}
+.msg.ama .avatar {
+  color: var(--red);
+  border: 3px solid var(--red);
+  background: #fff6f0;
+}
+.msg.user .avatar {
+  color: #fff;
+  background: var(--navy);
+  border: 3px solid #173a70;
+  transform: rotate(4deg);
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg.ama .bubble {
+  background: var(--paper);
+  border: 2.5px solid var(--red);
+  border-top-left-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(198,47,58,.25);
+}
+.msg.user .bubble {
+  background: var(--navy);
+  color: #fff;
+  border: 2.5px solid #173a70;
+  border-top-right-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(36,83,154,.25);
+}
+.msg.error .bubble { border-style: dashed; }
+
+.translation {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1.5px dashed #d7b9a0;
+  font-size: 15px;
+  color: #6b5a4c;
+}
+
+/* 拍字中的點點 */
+.msg.typing .text::after {
+  content: "阿媽咧想……";
+  color: #a08a78;
+  animation: fade 1s infinite alternate;
+}
+@keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+
+/* 範例問題：春聯紅紙 */
+.samples {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 4px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  border-top: 2px dashed #d8c9a6;
+}
+.samples button {
+  flex-shrink: 0;
+  font-family: var(--kai);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--gold);
+  background: var(--red);
+  border: 2px solid var(--red-dark);
+  border-radius: 3px;
+  padding: 5px 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--red-dark);
+  transition: transform .1s;
+}
+.samples button:hover { transform: translateY(-2px); }
+.samples button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-dark); }
+
+/* 輸入區 */
+.composer {
+  flex-shrink: 0;
+  padding: 8px 14px 14px;
+}
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.track {
+  width: 38px; height: 22px;
+  border-radius: 999px;
+  background: #cdbfa3;
+  border: 2px solid var(--ink);
+  position: relative;
+  transition: background .2s;
+}
+.track::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  transition: transform .2s;
+}
+.switch input:checked + .track { background: var(--teal); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--gold); }
+
+.reset {
+  margin-left: auto;
+  font-family: var(--kai);
+  font-weight: 700;
+  font-size: 14px;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 12px;
+  cursor: pointer;
+}
+.reset:hover { background: var(--ink); color: var(--cream); }
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+#input {
+  flex: 1;
+  resize: none;
+  font-family: var(--kai);
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  max-height: 140px;
+  outline: none;
+}
+#input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(47,127,115,.2); }
+
+/* 印仔送出鈕 */
+.send {
+  width: 56px; height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 4px double #fff;
+  outline: 3px solid var(--red);
+  background: var(--red);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 24px;
+  cursor: pointer;
+  transform: rotate(-8deg);
+  transition: transform .1s, opacity .2s;
+}
+.send:hover { transform: rotate(-8deg) scale(1.06); }
+.send:active { transform: rotate(-8deg) scale(.94); }
+.send:disabled { opacity: .45; cursor: not-allowed; }
+
+.note {
+  align-self: center;
+  text-align: center;
+  font-size: 13px;
+  margin: 4px 12px 12px;
+  padding: 3px 12px;
+  color: #5c4a3a;
+  background: rgba(251,244,226,.92);
+  border-radius: 999px;
+}
+.note::before { content: "※ "; }
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; flex: none; }
+  .parlor {
+    min-height: auto;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 10px 10px;
+    border-width: 6px;
+  }
+  .calendar { position: static; transform: rotate(-3deg); flex-shrink: 0; align-self: center; }
+  .ama-wrap { width: auto; }
+  .ama-figure { width: 160px; }
+  .thinking-bubble { right: -8px; }
+  .ama-status { font-size: 13px; }
+  .chat { min-height: 70vh; max-height: none; }
+  .sign-board { padding: 4px 18px; }
+  .sign-sub { font-size: 15px; margin-top: 10px; }
+  .bubble { font-size: 17px; }
+  .msg { max-width: 94%; }
+}
