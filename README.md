@@ -29,6 +29,7 @@ smart-ama/
 ├── frontend/
 │   ├── server.js        # 靜態網頁 + /api proxy
 │   └── public/          # index.html / style.css / app.js / tile.svg
+├── docs/images/         # README 用的圖片
 ├── ecosystem.config.cjs # pm2 設定
 ├── .env.example         # 環境變數範本
 └── LICENSE
@@ -83,14 +84,33 @@ npm run frontend   # 另一個終端機
 - 模型常寫錯的台文字：補進 `WORD_TABLE`
 - 新增表情：`backend/prompt.js` 的 `FACE_TAGS`、`frontend/public/app.js` 的 `FACES`，再佇 `style.css` 加 `body[data-face="…"]` 的樣式
 
-## 跟課堂範例比，做了哪些改變
-1. 換語言模型：改用 Gemini API（免費額度）
-2. 修改提示詞做應用：阿媽角色 + 台文用字對照表 + few-shot 範例
-3. 調整參數：temperature 0.8，讓聊天自然
-4. 多輪對話：前端保存對話紀錄，每次送給後端
-5. 串流輸出：回答一字一字出現
-6. 結構化輸出：要求模型輸出表情標籤，程式解析後驅動阿媽的表情
-7. 互動網頁介面 + 前後端分離 + pm2 部署
+## 從基礎 API 做了哪些改變
+
+### 起點：最基礎的 API 呼叫
+
+![2022 vs 2026 判斷奇偶數](docs/images/basic-api-meme.png)
+
+上面這張梗圖就是「最基礎的 LLM API 用法」：把問題丟出去，拿到一串文字回來，就結束了。
+沒有角色、沒有記憶、沒有格式，回答要等全部生完才看得到，出錯也沒有處理。
+
+智慧阿罵就是從這種最簡單的呼叫出發，一步一步加上下面這些改變：
+
+| # | 改變 | 基礎 API 呼叫 | 智慧阿罵 | 程式位置 |
+|---|------|--------------|---------|---------|
+| 1 | **換語言模型** | 範例 API | Google Gemini（`@google/genai`，有免費額度），模型可用 `GEMINI_MODEL` 切換 | `backend/server.js` |
+| 2 | **系統提示詞（角色設定）** | 只有一句 user 訊息 | `systemInstruction` 設定 70 幾歲台灣阿媽的個性、口氣、價值觀 | `backend/prompt.js` `buildSystemPrompt()` |
+| 3 | **台文用字對照表** | 模型自由發揮，台文字常寫錯 | `WORD_TABLE` 依教育部辭典推薦用字，塞進提示詞（不要→毋通、在→佇……） | `backend/prompt.js` `WORD_TABLE` |
+| 4 | **Few-shot 範例** | 無 | 提示詞內附問答範例，讓模型學阿媽講話的樣子 | `backend/prompt.js` |
+| 5 | **調整參數** | 預設值 | `temperature: 0.8`，聊天比較自然、有變化 | `backend/server.js` |
+| 6 | **多輪對話** | 每次都是新對話 | 前端保存對話紀錄，後端轉成 Gemini `contents` 格式（`ama`→`model`），最多帶 20 則控制 token | `backend/server.js` |
+| 7 | **串流輸出** | 等整段生完才回傳 | `generateContentStream` 一塊一塊寫回瀏覽器，阿媽一字一字講，喙會動 | `backend/server.js`、`frontend/public/app.js` |
+| 8 | **結構化輸出** | 純文字 | 要求回答開頭加表情標籤〔歡喜〕〔操煩〕〔受氣〕〔著驚〕〔疼惜〕〔普通〕，前端解析後換阿媽的表情與動作 | `FACE_TAGS`、`app.js` `FACES` |
+| 9 | **可切換的輸出選項** | 無 | 「華語翻譯」「台羅拼音」開關，依選項動態組提示詞 | `buildSystemPrompt({ showTranslation, showTailo })` |
+| 10 | **輸入驗證與防護** | 無 | 檢查空訊息、單則上限 500 字、歷史訊息每則截 2000 字、request body 上限 64kb | `backend/server.js` |
+| 11 | **錯誤處理** | 直接噴錯 | 額度用完（429）、模型錯誤都用阿媽的口氣回覆；串流中斷也會補一句 | `backend/server.js` |
+| 12 | **示範模式** | 沒 key 就不能跑 | 沒有 `GEMINI_API_KEY` 時自動模擬串流回答，先看畫面 | `mockReply()` |
+| 13 | **API key 安全** | key 寫在程式碼裡（像圖中的 `API_KEY`） | key 放 `.env`，只在後端使用、不會傳到瀏覽器；`.gitignore` 排除 `.env` | `.env.example` |
+| 14 | **介面與部署** | 只有一個函式 | 互動網頁、手繪 SVG 阿媽、前後端分離（前端 proxy `/api`）、pm2 管理 | `frontend/`、`ecosystem.config.cjs` |
 
 ## 注意
 - AI 的台文用字毋一定百分之百正確，請參考[教育部《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw)。
