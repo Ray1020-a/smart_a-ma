@@ -43,6 +43,7 @@ smart-ama/
 npm install
 cp .env.example .env      # 填入 GEMINI_API_KEY
 npm install -g pm2        # 若尚未安裝
+npm run build             # （可省略）只檢查語法，本專案免編譯
 pm2 start ecosystem.config.cjs
 ```
 

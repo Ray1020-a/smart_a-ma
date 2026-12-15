@@ -7,6 +7,7 @@
   "scripts": {
     "backend": "node backend/server.js",
     "frontend": "node frontend/server.js",
+    "build": "node --check backend/server.js && node --check backend/prompt.js && node --check frontend/server.js && node --check frontend/public/app.js && echo \"✅ 檢查通過，免 build，直接 npm start\"",
     "start": "pm2 start ecosystem.config.cjs",
     "stop": "pm2 stop ecosystem.config.cjs",
     "logs": "pm2 logs"
